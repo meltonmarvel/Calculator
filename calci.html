@@ -1,114 +1,164 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Simple Calculator</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scientific Calculator</title>
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f2f2f2;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-        }
+<style>
+    * {
+        box-sizing: border-box;
+    }
 
-        .calculator {
-            background: #222;
-            padding: 20px;
-            border-radius: 15px;
-            width: 300px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
-        }
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #141e30, #243b55);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+        padding: 15px;
+    }
 
-        #display {
-            width: 100%;
-            height: 60px;
-            font-size: 28px;
-            text-align: right;
-            margin-bottom: 15px;
-            padding: 10px;
-            border: none;
-            border-radius: 8px;
-            box-sizing: border-box;
-            background: white;
-        }
+    .calculator {
+        background: #1e1e2f;
+        padding: 20px;
+        border-radius: 18px;
+        width: 380px;
+        max-width: 100%;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
 
-        .buttons {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 10px;
-        }
+    h2 {
+        text-align: center;
+        color: white;
+        margin-top: 0;
+    }
 
+    #display {
+        width: 100%;
+        height: 70px;
+        background: #f1f5f9;
+        border: none;
+        border-radius: 10px;
+        font-size: 26px;
+        text-align: right;
+        padding: 12px;
+        margin-bottom: 15px;
+        color: #111;
+    }
+
+    .buttons {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 8px;
+    }
+
+    button {
+        height: 55px;
+        border: none;
+        border-radius: 8px;
+        font-size: 17px;
+        font-weight: bold;
+        cursor: pointer;
+        background: #374151;
+        color: white;
+        transition: 0.2s;
+    }
+
+    button:hover {
+        filter: brightness(1.3);
+    }
+
+    button:active {
+        transform: scale(0.95);
+    }
+
+    .scientific {
+        background: #4f46e5;
+    }
+
+    .operator {
+        background: #f59e0b;
+    }
+
+    .clear {
+        background: #ef4444;
+    }
+
+    .equal {
+        background: #10b981;
+    }
+
+    .mode {
+        background: #0891b2;
+    }
+
+    .zero {
+        grid-column: span 2;
+    }
+
+    @media (max-width: 400px) {
         button {
-            height: 60px;
-            font-size: 22px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            background: #444;
-            color: white;
+            height: 48px;
+            font-size: 14px;
         }
-
-        button:hover {
-            background: #666;
-        }
-
-        .operator {
-            background: orange;
-        }
-
-        .operator:hover {
-            background: #e69500;
-        }
-
-        .clear {
-            background: #e74c3c;
-        }
-
-        .equal {
-            background: #27ae60;
-        }
-
-        .zero {
-            grid-column: span 2;
-        }
-    </style>
+    }
+</style>
 </head>
 
 <body>
 
 <div class="calculator">
 
-    <input type="text" id="display" readonly aria-label="Calculator display">
+    <h2>Scientific Calculator</h2>
+
+    <input type="text" id="display" readonly
+           aria-label="Calculator display">
 
     <div class="buttons">
 
+        <button class="mode" id="modeBtn"
+                onclick="toggleMode()">DEG</button>
         <button class="clear" onclick="clearDisplay()">C</button>
         <button onclick="deleteLast()">⌫</button>
-        <button onclick="appendValue('%')">%</button>
-        <button class="operator" onclick="appendValue('/')">÷</button>
+        <button onclick="appendValue('(')">(</button>
+        <button onclick="appendValue(')')">)</button>
+
+        <button class="scientific" onclick="appendValue('sin(')">sin</button>
+        <button class="scientific" onclick="appendValue('cos(')">cos</button>
+        <button class="scientific" onclick="appendValue('tan(')">tan</button>
+        <button class="scientific" onclick="appendValue('log(')">log</button>
+        <button class="scientific" onclick="appendValue('ln(')">ln</button>
+
+        <button class="scientific" onclick="appendValue('sqrt(')">√</button>
+        <button class="scientific" onclick="appendValue('^2')">x²</button>
+        <button class="scientific" onclick="appendValue('^')">xʸ</button>
+        <button class="scientific" onclick="appendValue('!')">n!</button>
+        <button class="scientific" onclick="appendValue('%')">%</button>
 
         <button onclick="appendValue('7')">7</button>
         <button onclick="appendValue('8')">8</button>
         <button onclick="appendValue('9')">9</button>
-        <button class="operator" onclick="appendValue('*')">×</button>
+        <button class="operator" onclick="appendValue('/')">÷</button>
+        <button class="scientific" onclick="appendValue('pi')">π</button>
 
         <button onclick="appendValue('4')">4</button>
         <button onclick="appendValue('5')">5</button>
         <button onclick="appendValue('6')">6</button>
-        <button class="operator" onclick="appendValue('-')">−</button>
+        <button class="operator" onclick="appendValue('*')">×</button>
+        <button class="scientific" onclick="appendValue('e')">e</button>
 
         <button onclick="appendValue('1')">1</button>
         <button onclick="appendValue('2')">2</button>
         <button onclick="appendValue('3')">3</button>
-        <button class="operator" onclick="appendValue('+')">+</button>
+        <button class="operator" onclick="appendValue('-')">−</button>
+        <button class="scientific" onclick="appendValue('^(-1)')">1/x</button>
 
         <button class="zero" onclick="appendValue('0')">0</button>
         <button onclick="appendValue('.')">.</button>
+        <button class="operator" onclick="appendValue('+')">+</button>
         <button class="equal" onclick="calculate()">=</button>
 
     </div>
@@ -116,6 +166,7 @@
 
 <script>
     const display = document.getElementById("display");
+    let degreeMode = true;
 
     function appendValue(value) {
         if (display.value === "Error") {
@@ -132,23 +183,134 @@
         display.value = display.value.slice(0, -1);
     }
 
+    function toggleMode() {
+        degreeMode = !degreeMode;
+        document.getElementById("modeBtn").textContent =
+            degreeMode ? "DEG" : "RAD";
+    }
+
+    function factorial(n) {
+        if (!Number.isInteger(n) || n < 0 || n > 170) {
+            throw new Error("Invalid factorial");
+        }
+
+        let result = 1;
+        for (let i = 2; i <= n; i++) {
+            result *= i;
+        }
+        return result;
+    }
+
     function calculate() {
         try {
-            const expression = display.value;
+            let expression = display.value;
 
-            if (!/^[0-9+\-*/%. ]+$/.test(expression)) {
+            if (!expression.trim()) return;
+
+            const angle = degreeMode
+                ? "Math.PI / 180"
+                : "1";
+
+            // Replace scientific functions
+            expression = expression
+                .replace(/\bpi\b/g, "Math.PI")
+                .replace(/\be\b/g, "Math.E")
+                .replace(/\bsin\(/g,
+                    "Math.sin((" + angle + ")*")
+                .replace(/\bcos\(/g,
+                    "Math.cos((" + angle + ")*")
+                .replace(/\btan\(/g,
+                    "Math.tan((" + angle + ")*")
+                .replace(/\blog\(/g, "Math.log10(")
+                .replace(/\bln\(/g, "Math.log(")
+                .replace(/\bsqrt\(/g, "Math.sqrt(")
+                .replace(/\^/g, "**")
+                .replace(/%/g, "/100");
+
+            // Handle factorial for numbers and parentheses
+            while (expression.includes("!")) {
+                const index = expression.indexOf("!");
+                let start = index - 1;
+
+                if (start < 0) {
+                    throw new Error("Invalid factorial");
+                }
+
+                if (expression[start] === ")") {
+                    let depth = 1;
+                    start--;
+
+                    while (start >= 0 && depth > 0) {
+                        if (expression[start] === ")") depth++;
+                        if (expression[start] === "(") depth--;
+                        start--;
+                    }
+
+                    if (depth !== 0) {
+                        throw new Error("Invalid parentheses");
+                    }
+
+                    start++;
+
+                    // Include function name, if present
+                    while (
+                        start > 0 &&
+                        /[a-zA-Z.]/.test(expression[start - 1])
+                    ) {
+                        start--;
+                    }
+                } else {
+                    while (
+                        start >= 0 &&
+                        /[0-9.]/.test(expression[start])
+                    ) {
+                        start--;
+                    }
+                    start++;
+                }
+
+                const operand = expression.slice(start, index);
+
+                if (!operand) {
+                    throw new Error("Invalid factorial");
+                }
+
+                expression =
+                    expression.slice(0, start) +
+                    "factorial(" + operand + ")" +
+                    expression.slice(index + 1);
+            }
+
+            // Only allow supported mathematical expressions
+            const allowedNames = [
+                "Math.PI", "Math.E", "Math.sin",
+                "Math.cos", "Math.tan",
+                "Math.log10", "Math.log",
+                "Math.sqrt", "factorial"
+            ];
+
+            let check = expression;
+
+            for (const name of allowedNames) {
+                check = check.replaceAll(name, "");
+            }
+
+            if (/[^0-9+\-*/().\s]/.test(check)) {
                 throw new Error("Invalid expression");
             }
 
             const result = Function(
+                "factorial",
                 '"use strict"; return (' + expression + ')'
-            )();
+            )(factorial);
 
             if (!Number.isFinite(result)) {
                 throw new Error("Invalid result");
             }
 
-            display.value = result;
+            display.value =
+                Number(result.toPrecision(12)).toString();
+
         } catch (error) {
             display.value = "Error";
         }
